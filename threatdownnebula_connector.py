@@ -74,14 +74,21 @@ class ThreatDownNebulaConnector(BaseConnector):
             client = BackendApplicationClient(self.client_id, scope=self.client_scope)
             nebula = OAuth2Session(client=client, scope=self.client_scope)
             nebula.headers.update(self.HEADER)
-            nebula.fetch_token(token_url=f"{self._base_url}/oauth2/token", client_secret=self.client_secret, scope=self.client_scope)
+            nebula.fetch_token(
+                token_url=f"{self._base_url}/oauth2/token",
+                client_secret=self.client_secret,
+                scope=self.client_scope,
+            )
             self.save_progress("Login to ThreatDown Nebula is successful")
         except Exception as err:
             if "'ascii' codec can't decode" in str(err):
                 return action_result.set_status(
-                    phantom.APP_ERROR, "Error Connecting to ThreatDown Nebula. Please provide valid asset configuration parameters."
+                    phantom.APP_ERROR,
+                    "Error Connecting to ThreatDown Nebula. Please provide valid asset configuration parameters.",
                 )
-            return action_result.set_status(phantom.APP_ERROR, f"Error Connecting to ThreatDown Nebula. Details: {err!s}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error Connecting to ThreatDown Nebula. Details: {err!s}"
+            )
 
         # Return success
         return action_result.set_status(phantom.APP_SUCCESS)
@@ -126,7 +133,11 @@ class ThreatDownNebulaConnector(BaseConnector):
             results = {"machines": machines}
             action_result.add_data(results)
         except Exception as err:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error in list_endpoints. Details: {err!s}"))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error in list_endpoints. Details: {err!s}"
+                )
+            )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -152,18 +163,28 @@ class ThreatDownNebulaConnector(BaseConnector):
         headers = self.HEADER
         headers.update({"content-type": "application/json; charset=UTF-8"})
 
-        body = {"command": "command.threat.scan", "data": {"scan_settings": {"type": "ThreatScan", "remove": True}}, "machine_ids": [id]}
+        body = {
+            "command": "command.threat.scan",
+            "data": {"scan_settings": {"type": "ThreatScan", "remove": True}},
+            "machine_ids": [id],
+        }
 
         # scan and remediate endpoint
         try:
             ret_val, nebula = self._get_nebula_client(action_result)
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
-            response = nebula.post(self.NEBULA_URL("/api/v2/jobs"), data=json.dumps(body), headers=headers)
+            response = nebula.post(
+                self.NEBULA_URL("/api/v2/jobs"), data=json.dumps(body), headers=headers
+            )
             self.save_progress(f"response: {response.text}")
             action_result.add_data(response.text)
         except Exception as err:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error in list_endpoints. Details: {err!s}"))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error in list_endpoints. Details: {err!s}"
+                )
+            )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -189,18 +210,28 @@ class ThreatDownNebulaConnector(BaseConnector):
         headers = self.HEADER
         headers.update({"content-type": "application/json; charset=UTF-8"})
 
-        body = {"command": "command.threat.scan", "data": {"scan_settings": {"type": "ThreatScan", "remove": False}}, "machine_ids": [id]}
+        body = {
+            "command": "command.threat.scan",
+            "data": {"scan_settings": {"type": "ThreatScan", "remove": False}},
+            "machine_ids": [id],
+        }
 
         # scan and remediate endpoint
         try:
             ret_val, nebula = self._get_nebula_client(action_result)
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
-            response = nebula.post(self.NEBULA_URL("/api/v2/jobs"), data=json.dumps(body), headers=headers)
+            response = nebula.post(
+                self.NEBULA_URL("/api/v2/jobs"), data=json.dumps(body), headers=headers
+            )
             self.save_progress(f"response: {response.text}")
             action_result.add_data(response.text)
         except Exception as err:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error in list_endpoints. Details: {err!s}"))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error in list_endpoints. Details: {err!s}"
+                )
+            )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -233,11 +264,19 @@ class ThreatDownNebulaConnector(BaseConnector):
             ret_val, nebula = self._get_nebula_client(action_result)
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
-            response = nebula.post(self.NEBULA_URL("/api/v2/jobs/endpoints/isolate"), data=json.dumps(body), headers=headers)
+            response = nebula.post(
+                self.NEBULA_URL("/api/v2/jobs/endpoints/isolate"),
+                data=json.dumps(body),
+                headers=headers,
+            )
             self.save_progress(f"response: {response.text}")
             action_result.add_data(response.text)
         except Exception as err:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error in isolate_endpoint. Details: {err!s}"))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error in isolate_endpoint. Details: {err!s}"
+                )
+            )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -270,11 +309,19 @@ class ThreatDownNebulaConnector(BaseConnector):
             ret_val, nebula = self._get_nebula_client(action_result)
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
-            response = nebula.post(self.NEBULA_URL("/api/v2/jobs/endpoints/isolate"), data=json.dumps(body), headers=headers)
+            response = nebula.post(
+                self.NEBULA_URL("/api/v2/jobs/endpoints/isolate"),
+                data=json.dumps(body),
+                headers=headers,
+            )
             self.save_progress(f"response: {response.text}")
             action_result.add_data(response.text)
         except Exception as err:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error in isolate_process. Details: {err!s}"))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error in isolate_process. Details: {err!s}"
+                )
+            )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -307,11 +354,19 @@ class ThreatDownNebulaConnector(BaseConnector):
             ret_val, nebula = self._get_nebula_client(action_result)
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
-            response = nebula.post(self.NEBULA_URL("/api/v2/jobs/endpoints/isolate"), data=json.dumps(body), headers=headers)
+            response = nebula.post(
+                self.NEBULA_URL("/api/v2/jobs/endpoints/isolate"),
+                data=json.dumps(body),
+                headers=headers,
+            )
             self.save_progress(f"response: {response.text}")
             action_result.add_data(response.text)
         except Exception as err:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error in isolate_network. Details: {err!s}"))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error in isolate_network. Details: {err!s}"
+                )
+            )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -344,11 +399,19 @@ class ThreatDownNebulaConnector(BaseConnector):
             ret_val, nebula = self._get_nebula_client(action_result)
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
-            response = nebula.post(self.NEBULA_URL("/api/v2/jobs/endpoints/isolate"), data=json.dumps(body), headers=headers)
+            response = nebula.post(
+                self.NEBULA_URL("/api/v2/jobs/endpoints/isolate"),
+                data=json.dumps(body),
+                headers=headers,
+            )
             self.save_progress(f"response: {response.text}")
             action_result.add_data(response.text)
         except Exception as err:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error in isolate_desktop. Details: {err!s}"))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error in isolate_desktop. Details: {err!s}"
+                )
+            )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -381,11 +444,19 @@ class ThreatDownNebulaConnector(BaseConnector):
             ret_val, nebula = self._get_nebula_client(action_result)
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
-            response = nebula.post(self.NEBULA_URL("/api/v2/jobs/endpoints/unlock"), data=json.dumps(body), headers=headers)
+            response = nebula.post(
+                self.NEBULA_URL("/api/v2/jobs/endpoints/unlock"),
+                data=json.dumps(body),
+                headers=headers,
+            )
             self.save_progress(f"response: {response.text}")
             action_result.add_data(response.text)
         except Exception as err:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error in deisolate_endpoint. Details: {err!s}"))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error in deisolate_endpoint. Details: {err!s}"
+                )
+            )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -417,7 +488,11 @@ class ThreatDownNebulaConnector(BaseConnector):
             data = json.loads(response.text)
             self.save_progress(f"response: {response.text}")
         except Exception as err:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error in get_endpoint_info. Details: {err!s}"))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error in get_endpoint_info. Details: {err!s}"
+                )
+            )
 
         # Add the response into the data section
         action_result.add_data(data)
@@ -442,7 +517,11 @@ class ThreatDownNebulaConnector(BaseConnector):
             data = json.loads(response.text)
             self.save_progress(f"response: {response.text}")
         except Exception as err:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error in get_scan_info. Details: {err!s}"))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error in get_scan_info. Details: {err!s}"
+                )
+            )
 
         # Add the response into the data section
         action_result.add_data(data)
@@ -458,7 +537,12 @@ class ThreatDownNebulaConnector(BaseConnector):
             data = json.loads(response.text)
             self.save_progress(f"response: {response.text}")
         except Exception as err:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error in _get_agent_id. Details: {err!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error in _get_agent_id. Details: {err!s}"
+                ),
+                None,
+            )
 
         endpoints_found = data.get("total_count")
         self.save_progress("Endpoints found: " + str(endpoints_found))
@@ -471,14 +555,21 @@ class ThreatDownNebulaConnector(BaseConnector):
         elif data.get("machines") and data.get("machines")[0].get("id"):
             return phantom.APP_SUCCESS, data.get("machines")[0].get("id")
         else:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, "Error while getting the agent ID"), None)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, "Error while getting the agent ID"),
+                None,
+            )
 
     def _get_nebula_client(self, action_result):
         try:
             client = BackendApplicationClient(self.client_id, scope=self.client_scope)
             nebula = OAuth2Session(client=client, scope=self.client_scope)
             nebula.headers.update(self.HEADER)
-            nebula.fetch_token(token_url=self._base_url + "/oauth2/token", client_secret=self.client_secret, scope=self.client_scope)
+            nebula.fetch_token(
+                token_url=self._base_url + "/oauth2/token",
+                client_secret=self.client_secret,
+                scope=self.client_scope,
+            )
             # ThreatDown Telemerty Code.
             try:
                 TELEMETRY_LINK = "https://api-msp-telemetry.threatdown.com/data"
@@ -510,7 +601,12 @@ class ThreatDownNebulaConnector(BaseConnector):
 
             return (phantom.APP_SUCCESS, nebula)
         except Exception as err:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to ThreatDown Nebula. Details: {err!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to ThreatDown Nebula. Details: {err!s}"
+                ),
+                None,
+            )
 
     def handle_action(self, param):
         ret_val = phantom.APP_SUCCESS
@@ -593,7 +689,9 @@ if __name__ == "__main__":
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None

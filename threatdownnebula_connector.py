@@ -29,7 +29,6 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 from requests_oauthlib import OAuth2Session
 
-
 __author__ = "Rohin Sambath Kumar"
 __copyright__ = "Copyright 2019-2024, ThreatDown"
 __credits__ = ["Rohin Sambath Kumar"]

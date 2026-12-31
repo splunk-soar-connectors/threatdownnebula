@@ -4,7 +4,7 @@ Publisher: ThreatDown <br>
 Connector Version: 2.3.1 <br>
 Product Vendor: ThreatDown <br>
 Product Name: Malwarebytes Endpoint Protection <br>
-Minimum Product Version: 6.2.2
+Minimum Product Version: 7.0.0
 
 This app integrates with the ThreatDown (powered by Malwarebytes) Nebula platform to perform prevention, detection, remediation, and forensics endpoint management tasks
 

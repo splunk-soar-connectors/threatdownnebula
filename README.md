@@ -1,7 +1,7 @@
 # ThreatDown Nebula
 
 Publisher: ThreatDown <br>
-Connector Version: 2.3.1 <br>
+Connector Version: 2.3.2 <br>
 Product Vendor: ThreatDown <br>
 Product Name: Malwarebytes Endpoint Protection <br>
 Minimum Product Version: 7.0.0

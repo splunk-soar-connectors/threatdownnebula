@@ -1,4 +1,4 @@
-# File: threatdownnebula_connector.py
+# This source file is threatdownnebula_connector.py.
 #
 # Copyright (c) ThreatDown, 2019-2026
 #
@@ -16,7 +16,6 @@
 # Phantom App imports
 
 # Usage of the consts file is recommended
-# from threatdownnebula_consts import *
 import json
 import time
 from datetime import datetime
@@ -545,7 +544,6 @@ class ThreatDownNebulaConnector(BaseConnector):
 
         endpoints_found = data.get("total_count")
         self.save_progress("Endpoints found: " + str(endpoints_found))
-        # action_result.add_data(response)
 
         if endpoints_found == 0:
             return phantom.APP_SUCCESS, "0"
